@@ -1,80 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prism — Text to Image</title>
-  <style>
-    :root{--bg:#08090d;--panel:#111319;--line:#282a35;--text:#f7f8fc;--muted:#989dab;--purple:#876eff}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#171526 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}.app{min-height:100vh;display:grid;grid-template-columns:310px 1fr}.sidebar{border-right:1px solid var(--line);background:rgba(12,13,18,.88);padding:22px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;padding:0 8px 24px}.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#9e83ff,#6c55db)}.label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:18px 8px 8px}.prompt{width:100%;height:138px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:13px;outline:none;font:14px/1.5 inherit}.prompt:focus{border-color:#6559b6}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{border:1px solid var(--line);border-radius:10px;background:var(--panel);height:42px;color:var(--text);padding:0 10px;outline:none}.field.full{grid-column:1/-1}.generate{margin-top:14px;height:48px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--purple),#6959d8);color:white;font-weight:800;font-size:14px;cursor:pointer}.generate:disabled{opacity:.55;cursor:wait}.examples{display:flex;gap:7px;margin-top:auto;padding:16px 8px 0}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:7px 9px;font-size:11px}main{height:100vh;display:flex;flex-direction:column}.topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.title{font-weight:750}.actions{display:flex;gap:8px}.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer}.icon-btn:disabled{opacity:.4;cursor:not-allowed}.workspace{flex:1;display:flex;align-items:center;justify-content:center;padding:28px}.stage{width:min(700px,100%);text-align:center}.empty{height:min(620px,68vh);min-height:420px;border:1px dashed #313440;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(17,19,25,.55);color:var(--muted)}.empty-icon{width:70px;height:70px;border-radius:20px;margin-bottom:18px;display:grid;place-items:center;background:linear-gradient(145deg,#252839,#171920);font-size:28px}.empty h2{color:var(--text);margin:0 0 8px}.empty p{margin:0}.canvas{width:100%;max-height:72vh;border-radius:18px;box-shadow:0 24px 70px #0009;display:none}.status{min-height:22px;margin-top:14px;color:var(--muted);font-size:13px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#242735;border:1px solid #383b49;border-radius:10px;padding:10px 14px;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:16px}.brand{padding-bottom:10px}.examples{display:none}.prompt{height:88px}main{height:auto;min-height:calc(100vh - 330px)}.topbar{height:54px;padding:0 16px}.workspace{min-height:calc(100vh - 390px);padding:16px}.empty{height:360px;min-height:360px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Neon Dash</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand"><div class="mark">✦</div>Prism</div>
-    <label class="label" for="prompt">Prompt</label>
-    <textarea id="prompt" class="prompt" placeholder="Describe the image you want to create..."></textarea>
-    <div class="label">Settings</div>
-    <div class="row">
-      <select id="style" class="field full" aria-label="Style"><option value="natural">Natural</option><option value="photo">Photorealistic</option><option value="cinematic">Cinematic</option><option value="anime">Anime</option><option value="digital">Digital art</option><option value="watercolor">Watercolor</option><option value="3d">3D render</option></select>
-      <select id="ratio" class="field" aria-label="Aspect ratio"><option value="1:1">Square</option><option value="4:3">Landscape</option><option value="3:4">Portrait</option></select>
-      <select id="quality" class="field" aria-label="Detail level"><option value="standard">Standard</option><option value="high">High detail</option></select>
-    </div>
-    <button id="generate" class="generate" type="button">Generate image ✦</button>
-    <div class="examples"><span class="chip">Cinematic</span><span class="chip">Fantasy</span><span class="chip">Portrait</span></div>
-  </aside>
-  <main>
-    <header class="topbar"><div class="title">Text to image</div><div class="actions"><button id="download" class="icon-btn" type="button" title="Download image" aria-label="Download image" disabled>↓</button><button id="random" class="icon-btn" type="button" title="Random prompt" aria-label="Random prompt">↻</button></div></header>
-    <section class="workspace"><div class="stage">
-      <div id="empty" class="empty"><div class="empty-icon">◇</div><h2>Your image will appear here</h2><p>Enter a prompt and start creating</p></div>
-      <canvas id="canvas" class="canvas" aria-label="Generated demo artwork"></canvas>
-      <div id="status" class="status" role="status" aria-live="polite"></div>
-    </div></section>
-  </main>
+<canvas id="game" aria-label="Neon Dash game"></canvas>
+<div id="ui">
+  <header id="top"><div id="brand">NEON <b>DASH</b></div><button id="editBtn">EDIT</button></header>
+  <section id="menu" class="panel">
+    <h1>NEON DASH</h1><p>Jump. Fly. Survive.</p>
+    <div id="levels"></div>
+    <button class="primary" id="play">PLAY</button>
+  </section>
+  <section id="editor" class="panel hidden">
+    <h2>LEVEL EDITOR</h2><div id="palette"></div>
+    <div class="editorActions"><button id="testLevel">TEST</button><button id="saveLevel">SAVE</button><button id="closeEditor">CLOSE</button></div>
+  </section>
+  <div id="hud" class="hidden"><span id="progress">0%</span><span id="attempt">ATTEMPT 1</span></div>
+  <button id="jump" class="hidden">JUMP</button>
 </div>
-<div id="toast" class="toast" role="status"></div>
-<script>
-'use strict';
-const promptInput=document.getElementById('prompt');
-const styleSelect=document.getElementById('style');
-const ratioSelect=document.getElementById('ratio');
-const qualitySelect=document.getElementById('quality');
-const generateButton=document.getElementById('generate');
-const canvas=document.getElementById('canvas');
-const ctx=canvas.getContext('2d');
-const empty=document.getElementById('empty');
-const status=document.getElementById('status');
-const downloadButton=document.getElementById('download');
-const randomButton=document.getElementById('random');
-const toast=document.getElementById('toast');
-const ideas=['A glass city floating above pink clouds','A cyberpunk fox in a neon rainstorm','A cozy library inside an enormous ancient tree','An astronaut riding a horse across Mars','A watercolor mountain village at sunrise','A tiny dragon sleeping in a teacup'];
-const palettes={natural:['#d9c9a3','#75a47f','#243c35'],photo:['#f6eee5','#86a4ba','#1d2d45'],cinematic:['#f6b16a','#a43c67','#18142e'],anime:['#ffd2dc','#72d6ea','#6866be'],digital:['#ef9cff','#7a73ff','#13213f'],watercolor:['#ead6cb','#92bdd0','#b6d7a8'],'3d':['#f5a85b','#d34c73','#432e80']};
-function seededRandom(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function hashText(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function showToast(message){toast.textContent=message;toast.classList.add('show');window.setTimeout(()=>toast.classList.remove('show'),2000)}
-function drawArtwork(){
-  const text=promptInput.value.trim();
-  if(!text){showToast('Enter a prompt first');promptInput.focus();return}
-  generateButton.disabled=true;generateButton.textContent='Creating…';status.textContent='Creating demo artwork…';empty.hidden=true;canvas.style.display='block';
-  try{
-    const dimensions={'1:1':[900,900],'4:3':[900,675],'3:4':[675,900]};
-    const [width,height]=dimensions[ratioSelect.value]||dimensions['1:1'];canvas.width=width;canvas.height=height;
-    const seed=hashText(text+'|'+styleSelect.value+'|'+ratioSelect.value+'|'+qualitySelect.value);const random=seededRandom(seed);const colors=palettes[styleSelect.value]||palettes.natural;
-    const gradient=ctx.createLinearGradient(0,0,width,height);colors.forEach((color,index)=>gradient.addColorStop(index/(colors.length-1),color));ctx.fillStyle=gradient;ctx.fillRect(0,0,width,height);
-    // Layer soft circles and sparkle accents to create a prompt-seeded abstract demo image.
-    const circles=qualitySelect.value==='high'?110:65;for(let i=0;i<circles;i++){const radius=10+random()*Math.min(width,height)*.09;ctx.beginPath();ctx.arc(random()*width,random()*height,radius,0,Math.PI*2);ctx.fillStyle=i%3===0?'rgba(255,255,255,.16)':'rgba(18,12,35,.12)';ctx.fill()}
-    const cx=width*(.25+random()*.5),cy=height*(.28+random()*.38),radius=Math.min(width,height)*(.14+random()*.11);const glow=ctx.createRadialGradient(cx-radius*.3,cy-radius*.35,radius*.08,cx,cy,radius);glow.addColorStop(0,'rgba(255,255,255,.95)');glow.addColorStop(.38,'rgba(255,255,255,.55)');glow.addColorStop(1,'rgba(255,255,255,.04)');ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.fillStyle=glow;ctx.fill();
-    for(let i=0;i<90;i++){const x=random()*width,y=random()*height,r=1+random()*2.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+(.18+random()*.65)+')';ctx.fill()}
-    status.textContent='Demo artwork generated · '+styleSelect.options[styleSelect.selectedIndex].text+' · '+ratioSelect.value+' (abstract preview; no AI service connected)';downloadButton.disabled=false;
-  }catch(error){console.error('Image demo generation failed:',error);status.textContent='Could not draw the demo image. Please try again.';showToast('Generation failed — please retry');empty.hidden=false;canvas.style.display='none'}
-  finally{generateButton.disabled=false;generateButton.textContent='Generate image ✦'}
-}
-generateButton.addEventListener('click',drawArtwork);
-promptInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();drawArtwork()}});
-randomButton.addEventListener('click',()=>{promptInput.value=ideas[Math.floor(Math.random()*ideas.length)];promptInput.focus()});
-downloadButton.addEventListener('click',()=>{if(!canvas.width)return;const link=document.createElement('a');link.download='prism-demo.png';link.href=canvas.toDataURL('image/png');link.click()});
-promptInput.value='A luminous glass castle above a sea of clouds';
-</script>
+<script src="game.js"></script>
 </body>
 </html>
